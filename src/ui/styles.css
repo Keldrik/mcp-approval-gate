@@ -1,0 +1,303 @@
+/*
+ * Approval card styles.
+ *
+ * Design intent: refined, editorial minimalism that blends into the host chat
+ * UI rather than competing with it. Transparent page background, restrained
+ * palette, generous spacing, status-driven accents (emerald / amber / red).
+ *
+ * Theming: `applyDocumentTheme()` sets `data-theme` on <html>. We key colours
+ * off that, and fall back to the OS preference only when the host hasn't told
+ * us a theme (so an explicit host theme always wins).
+ */
+
+:root {
+  --bg: transparent;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --border: #e4e7ec;
+  --text: #1a1d21;
+  --text-muted: #667085;
+  --accent-approve: #047857;
+  --accent-approve-soft: #ecfdf5;
+  --accent-edit: #b45309;
+  --accent-edit-soft: #fffbeb;
+  --accent-reject: #b42318;
+  --accent-reject-soft: #fef3f2;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: #1c1f24;
+  --surface-2: #24282e;
+  --border: #343a42;
+  --text: #e7eaee;
+  --text-muted: #98a2b3;
+  --accent-approve: #34d399;
+  --accent-approve-soft: rgba(52, 211, 153, 0.12);
+  --accent-edit: #fbbf24;
+  --accent-edit-soft: rgba(251, 191, 36, 0.12);
+  --accent-reject: #f97066;
+  --accent-reject-soft: rgba(249, 112, 102, 0.12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* OS fallback only when the host has not set an explicit theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface: #1c1f24;
+    --surface-2: #24282e;
+    --border: #343a42;
+    --text: #e7eaee;
+    --text-muted: #98a2b3;
+    --accent-approve: #34d399;
+    --accent-approve-soft: rgba(52, 211, 153, 0.12);
+    --accent-edit: #fbbf24;
+    --accent-edit-soft: rgba(251, 191, 36, 0.12);
+    --accent-reject: #f97066;
+    --accent-reject-soft: rgba(249, 112, 102, 0.12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.card--muted {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card--error {
+  border-color: var(--accent-reject);
+}
+.card--error p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+
+/* Header ------------------------------------------------------------------- */
+.card__head {
+  margin-bottom: 16px;
+}
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.card__title {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 10px 0 4px;
+}
+.card__summary {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Fields ------------------------------------------------------------------- */
+.fields {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 12px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.field__value {
+  margin: 0;
+  word-break: break-word;
+}
+.value-block {
+  font-family: inherit;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Inputs ------------------------------------------------------------------- */
+.input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.input:focus {
+  outline: 2px solid var(--accent-edit);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.input--area {
+  resize: vertical;
+  white-space: pre-wrap;
+}
+.reject-box {
+  margin-bottom: 16px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Actions ------------------------------------------------------------------ */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: filter 0.12s ease, opacity 0.12s ease;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+.btn--approve {
+  background: var(--accent-approve);
+  color: #fff;
+}
+.btn--edit {
+  background: var(--accent-edit-soft);
+  color: var(--accent-edit);
+  border-color: var(--accent-edit);
+}
+.btn--reject {
+  background: var(--accent-reject-soft);
+  color: var(--accent-reject);
+  border-color: var(--accent-reject);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.inline-error {
+  margin: 0 0 12px;
+  color: var(--accent-reject);
+  font-size: 13px;
+}
+
+/* Outcome banner ----------------------------------------------------------- */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 650;
+}
+.banner__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #fff;
+}
+.banner--approve {
+  background: var(--accent-approve-soft);
+  color: var(--accent-approve);
+}
+.banner--approve .banner__icon {
+  background: var(--accent-approve);
+}
+.banner--edit {
+  background: var(--accent-edit-soft);
+  color: var(--accent-edit);
+}
+.banner--edit .banner__icon {
+  background: var(--accent-edit);
+}
+.banner--reject {
+  background: var(--accent-reject-soft);
+  color: var(--accent-reject);
+}
+.banner--reject .banner__icon {
+  background: var(--accent-reject);
+}
+.outcome-msg {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+/* Misc --------------------------------------------------------------------- */
+.req-id {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text-muted);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

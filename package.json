@@ -1,0 +1,40 @@
+{
+  "name": "mcp-approval-gate",
+  "version": "1.0.0",
+  "description": "MCP App that puts a human approval gate (Approve / Edit / Reject) in front of an AI agent's consequential actions, rendered inline in Claude, ChatGPT and other MCP Apps hosts.",
+  "main": "index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json",
+    "build": "npm run typecheck && cross-env INPUT=mcp-app.html vite build",
+    "start": "tsx main.ts",
+    "start:stdio": "tsx main.ts --stdio",
+    "dev": "concurrently --raw \"cross-env NODE_ENV=development INPUT=mcp-app.html vite build --watch\" \"tsx watch main.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-singlefile": "^2.3.3"
+  }
+}
